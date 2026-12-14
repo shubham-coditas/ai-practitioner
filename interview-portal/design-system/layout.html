@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Today | Interview Portal</title>
+  <!--
+    LAYOUT.HTML: the reference shell for every screen in the Interview Portal.
+    HOW TO USE
+      1. Keep everything outside the PAGE CONTENT block exactly as is (skip link, sidebar, topbar, toasts, dialog host).
+      2. Replace only the content between the PAGE CONTENT START and PAGE CONTENT END markers.
+      3. Set the page <title>, the breadcrumb and the aria-current="page" nav item.
+      4. Use only classes from components.css and variables from tokens.css. No inline colours, no new libraries.
+    Sidebar items carry data-perm="..." (permission key from module 14). The demo role switcher
+    below only simulates what the app does with the permission list returned by GET /me.
+    Fonts follow Coditas brand (Urbanist headings, Inter body). Self-host them for production
+    to satisfy CSP/privacy; the system fonts in tokens.css are the fallback.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Urbanist:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="https://coditas-brand-assets.web.app/logos/safi-gradient-transparent.png" type="image/png">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Inline icon sprite (hand-drawn 24px stroke icons, no icon library needed for the shell) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5M16 4.8a3.5 3.5 0 010 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><path d="M5 21V4a1 1 0 011-1h12a1 1 0 011 1v17M3 21h18M14 12v.01"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h3M20 17v4"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 1112 0v6l2 2H4zM10 21a2 2 0 004 0"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18v.01"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6H3zM3 13h5l1 3h6l1-3h5"/></symbol>
+  </svg>
+
+  <div id="offline-banner" class="banner-offline" role="status" aria-live="polite">
+    You are offline. Scans are saved on this device and will sync when you reconnect.
+  </div>
+
+  <div class="app">
+    <!-- ===================== SIDEBAR (role-based navigation) ===================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary">
+      <div class="sidebar__brand">
+        <img src="https://coditas-brand-assets.web.app/logos/lite.png" alt="Coditas" height="28">
+        <span class="sidebar__product">Interview Portal</span>
+      </div>
+      <nav>
+        <ul class="nav">
+          <li data-perm="dashboard.view"><a class="nav__link" href="#" aria-current="page"><svg class="icon"><use href="#i-home"/></svg>Today</a></li>
+        </ul>
+        <div class="nav__group" data-perm="interview.read|interview.read_own">Interviews</div>
+        <ul class="nav">
+          <li data-perm="interview.read"><a class="nav__link" href="#"><svg class="icon"><use href="#i-calendar"/></svg>Interviews</a></li>
+          <li data-perm="interview.read_own"><a class="nav__link" href="#"><svg class="icon"><use href="#i-calendar"/></svg>My schedule</a></li>
+          <li data-perm="candidate.read"><a class="nav__link" href="#"><svg class="icon"><use href="#i-users"/></svg>Candidates</a></li>
+          <li data-perm="availability.own"><a class="nav__link" href="#"><svg class="icon"><use href="#i-clock"/></svg>My availability</a></li>
+          <li data-perm="feedback.submit"><a class="nav__link" href="#"><svg class="icon"><use href="#i-clipboard"/></svg>My feedback<span class="nav__badge" aria-label="3 pending">3</span></a></li>
+        </ul>
+        <div class="nav__group" data-perm="checkin.mark|cabin.read">On the day</div>
+        <ul class="nav">
+          <li data-perm="checkin.mark"><a class="nav__link" href="#"><svg class="icon"><use href="#i-qr"/></svg>Gate console</a></li>
+          <li data-perm="cabin.read"><a class="nav__link" href="#"><svg class="icon"><use href="#i-door"/></svg>Cabins</a></li>
+          <li data-perm="discard.view"><a class="nav__link" href="#"><svg class="icon"><use href="#i-alert"/></svg>Discards &amp; overrides</a></li>
+        </ul>
+        <div class="nav__group" data-perm="decision.make|job.read|report.view">Hiring</div>
+        <ul class="nav">
+          <li data-perm="decision.make"><a class="nav__link" href="#"><svg class="icon"><use href="#i-check"/></svg>Reviews</a></li>
+          <li data-perm="job.read"><a class="nav__link" href="#"><svg class="icon"><use href="#i-briefcase"/></svg>Jobs &amp; drives</a></li>
+          <li data-perm="report.view"><a class="nav__link" href="#"><svg class="icon"><use href="#i-chart"/></svg>Reports</a></li>
+        </ul>
+        <div class="nav__group" data-perm="user.read|audit.view|settings.read">Administration</div>
+        <ul class="nav">
+          <li data-perm="user.read"><a class="nav__link" href="#"><svg class="icon"><use href="#i-shield"/></svg>Users &amp; roles</a></li>
+          <li data-perm="audit.view"><a class="nav__link" href="#"><svg class="icon"><use href="#i-clipboard"/></svg>Audit log</a></li>
+          <li data-perm="settings.read"><a class="nav__link" href="#"><svg class="icon"><use href="#i-settings"/></svg>Settings</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ===================== TOPBAR ===================== -->
+    <header class="topbar">
+      <button class="btn btn--ghost btn--icon topbar__menu-btn" id="menu-btn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
+      <form class="topbar__search" role="search" onsubmit="return false">
+        <label class="sr-only" for="global-search">Search candidates, interviews, users</label>
+        <svg class="icon"><use href="#i-search"/></svg>
+        <input class="input" id="global-search" type="search" placeholder="Search candidates, interviews, users" autocomplete="off">
+      </form>
+      <div class="topbar__actions">
+        <label class="sr-only" for="role-switch">Demo role</label>
+        <select class="select" id="role-switch" style="width:auto" title="Demo only: simulates GET /me permissions">
+          <option value="admin">Demo: Admin</option>
+          <option value="scheduler">Demo: Scheduler</option>
+          <option value="panel">Demo: Panel</option>
+          <option value="gatekeeper">Demo: Gatekeeper</option>
+          <option value="cabin">Demo: Cabin Manager</option>
+          <option value="hm">Demo: Hiring Manager</option>
+          <option value="super">Demo: Super Admin</option>
+        </select>
+        <button class="btn btn--ghost btn--icon" aria-label="Notifications, 2 unread">
+          <svg class="icon"><use href="#i-bell"/></svg><span class="btn__dot" aria-hidden="true"></span>
+        </button>
+        <div class="menu">
+          <button class="btn btn--ghost" id="user-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="user-menu">
+            <span class="avatar" aria-hidden="true">AK</span><span class="text-sm">Aishwarya K.</span>
+          </button>
+          <div class="menu__panel" id="user-menu" role="menu">
+            <a class="menu__item" role="menuitem" href="#">My profile</a>
+            <a class="menu__item" role="menuitem" href="#">Security &amp; sessions</a>
+            <a class="menu__item" role="menuitem" href="#">Notification preferences</a>
+            <div class="menu__sep" role="separator"></div>
+            <button class="menu__item" role="menuitem">Sign out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================== MAIN ===================== -->
+    <main class="main" id="main" tabindex="-1">
+      <div class="main__inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol><li><a href="#">Home</a></li><li aria-current="page">Today</li></ol>
+        </nav>
+
+        <!-- ================= PAGE CONTENT START (replace below) ================= -->
+        <div class="page-header">
+          <div>
+            <h1>Today</h1>
+            <p class="page-header__sub">Walk-in Drive, 12 Dec · Updated <time datetime="2026-12-12T10:04:00+05:30">10:04</time> · Live</p>
+          </div>
+          <div class="page-header__actions">
+            <button class="btn btn--secondary">Export CSV</button>
+            <button class="btn btn--primary" data-open-dialog="dlg-schedule"><svg class="icon icon--sm"><use href="#i-plus"/></svg>Schedule interview</button>
+          </div>
+        </div>
+
+        <div class="alert alert--warning" role="alert">
+          <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+          <div><div class="alert__title">2 candidates are close to the late cut-off</div>
+          Discard runs at start + 15 min. Rohan P. (10:00) has 11 minutes left.</div>
+        </div>
+
+        <section class="grid grid--stats" aria-label="Today at a glance">
+          <div class="card stat"><div class="stat__label">Scheduled</div><div class="stat__value">48</div><div class="stat__meta">across 6 panels</div></div>
+          <div class="card stat"><div class="stat__label">Arrived</div><div class="stat__value">21</div><div class="stat__meta">7 waiting</div></div>
+          <div class="card stat"><div class="stat__label">In interview</div><div class="stat__value">9</div><div class="stat__meta">2 overrunning</div></div>
+          <div class="card stat"><div class="stat__label">Discarded</div><div class="stat__value">3</div><div class="stat__meta">6.3% of scheduled</div></div>
+          <div class="card stat"><div class="stat__label">Cabins free</div><div class="stat__value">4/12</div><div class="stat__meta">1 blocked</div></div>
+        </section>
+
+        <section class="card" aria-labelledby="tbl-title">
+          <div class="card__header"><h2 class="card__title" id="tbl-title">Interviews</h2><a href="#" class="text-sm">View all</a></div>
+          <div class="toolbar">
+            <label class="sr-only" for="f-status">Status</label>
+            <select class="select" id="f-status" style="width:auto"><option>All statuses</option><option>Scheduled</option><option>In progress</option></select>
+            <label class="sr-only" for="f-q">Filter by name</label>
+            <input class="input" id="f-q" type="search" placeholder="Filter by name" style="max-width:240px">
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <caption class="sr-only">Today's interviews</caption>
+              <thead><tr><th scope="col">Time</th><th scope="col">Candidate</th><th scope="col">Round</th><th scope="col">Panel</th><th scope="col">Cabin</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+              <tbody>
+                <tr><td class="mono">10:00</td><td>Rohan P.</td><td>Technical 1</td><td>S. Rao, M. Iyer</td><td>C-04</td><td><span class="chip chip--ring chip--warning">Scheduled · not arrived</span></td><td class="table__actions"><button class="btn btn--ghost">Open</button></td></tr>
+                <tr><td class="mono">10:00</td><td>Anita D.</td><td>Technical 1</td><td>K. Shah</td><td>C-02</td><td><span class="chip chip--success">Checked in</span></td><td class="table__actions"><button class="btn btn--ghost">Open</button></td></tr>
+                <tr><td class="mono">09:30</td><td>Vikram S.</td><td>HR</td><td>P. Nair</td><td>C-07</td><td><span class="chip chip--accent">In progress</span></td><td class="table__actions"><button class="btn btn--ghost">Open</button></td></tr>
+                <tr><td class="mono">09:00</td><td>Meera T.</td><td>Technical 2</td><td>S. Rao</td><td>C-01</td><td><span class="chip chip--danger chip--square">Discarded (late)</span></td><td class="table__actions"><button class="btn btn--secondary" data-open-dialog="dlg-override">Override</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination"><span>Showing 1–4 of 48</span><div class="row"><button class="btn btn--ghost" disabled>Previous</button><button class="btn btn--ghost">Next</button></div></div>
+        </section>
+
+        <div class="grid grid--2">
+          <section class="card" aria-labelledby="cab-title">
+            <div class="card__header"><h2 class="card__title" id="cab-title">Cabin board</h2></div>
+            <div class="card__body grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+              <div class="cabin cabin--free"><strong>C-01</strong><div class="chip chip--success">Free</div></div>
+              <div class="cabin cabin--occupied"><strong>C-02</strong><div class="chip chip--accent">Occupied · 24 min</div></div>
+              <div class="cabin cabin--overrun"><strong>C-07</strong><div class="chip chip--warning">Overrunning +8</div></div>
+              <div class="cabin cabin--blocked"><strong>C-09</strong><div class="chip chip--danger chip--square">Maintenance</div></div>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="gate-title">
+            <div class="card__header"><h2 class="card__title" id="gate-title">Gate check-in result</h2></div>
+            <div class="card__body stack">
+              <div class="verdict verdict--late" role="status"><svg class="icon" aria-hidden="true" style="width:36px;height:36px"><use href="#i-clock"/></svg><div><div class="verdict__label">Late: 10 min</div><div class="text-sm">Anita D. · Technical 1 · Cabin C-02. Check-in recorded.</div></div></div>
+              <div class="verdict verdict--blocked" role="status"><svg class="icon" aria-hidden="true" style="width:36px;height:36px"><use href="#i-alert"/></svg><div><div class="verdict__label">Blocked</div><div class="text-sm">Discarded: contact the Scheduler.</div></div></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="card" aria-labelledby="form-title">
+          <div class="card__header"><h2 class="card__title" id="form-title">Form pattern</h2></div>
+          <div class="card__body">
+            <form id="demo-form" novalidate>
+              <div class="form-grid">
+                <div class="field" id="fld-name">
+                  <label class="field__label" for="name">Full name <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" id="name" required aria-describedby="name-err" autocomplete="name">
+                  <div class="field__error" id="name-err"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-alert"/></svg>Enter the candidate's full name.</div>
+                </div>
+                <div class="field"><label class="field__label" for="email">Email</label><input class="input" id="email" type="email" autocomplete="email"><div class="field__hint">Used for availability links and OTP.</div></div>
+                <div class="field"><label class="field__label" for="round">Round</label><select class="select" id="round"><option>Technical 1</option><option>Technical 2</option><option>HR</option></select></div>
+              </div>
+              <div class="form-actions"><button type="button" class="btn btn--ghost">Cancel</button><button type="submit" class="btn btn--primary" id="save-btn">Save candidate</button></div>
+            </form>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="empty-title">
+          <div class="card__header"><h2 class="card__title" id="empty-title">Empty and loading states</h2></div>
+          <div class="grid grid--2 card__body">
+            <div class="empty"><div class="empty__icon"><svg class="icon"><use href="#i-inbox"/></svg></div><h3>No feedback pending</h3><p>You are all caught up. New requests appear here after an interview ends.</p></div>
+            <div class="stack" aria-busy="true" aria-label="Loading"><div class="skeleton" style="height:20px;width:60%"></div><div class="skeleton" style="height:14px"></div><div class="skeleton" style="height:14px;width:80%"></div></div>
+          </div>
+        </section>
+        <!-- ================= PAGE CONTENT END ================= -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Dialog host: every confirm/override/destructive action uses native <dialog> -->
+  <dialog class="dialog" id="dlg-override" aria-labelledby="dlg-override-title">
+    <form method="dialog">
+      <div class="dialog__header"><h2 id="dlg-override-title" style="font-size:var(--text-xl)">Override discard</h2></div>
+      <div class="dialog__body">
+        <p>Meera T. was discarded at 09:15 (no check-in within 15 minutes). A reason is mandatory and goes to the audit log.</p>
+        <div class="field"><label class="field__label" for="ov-reason">Reason <span class="req" aria-hidden="true">*</span></label><textarea class="textarea" id="ov-reason" required minlength="10"></textarea><div class="field__hint">Minimum 10 characters.</div></div>
+      </div>
+      <div class="dialog__footer"><button class="btn btn--ghost" value="cancel">Cancel</button><button class="btn btn--primary" value="confirm" data-toast="Interview reopened. Panel and candidate notified.">Reopen interview</button></div>
+    </form>
+  </dialog>
+  <dialog class="dialog" id="dlg-schedule" aria-labelledby="dlg-schedule-title">
+    <form method="dialog">
+      <div class="dialog__header"><h2 id="dlg-schedule-title" style="font-size:var(--text-xl)">Schedule interview</h2></div>
+      <div class="dialog__body">Replace this with the slot finder result and panel/cabin pickers (module 05).</div>
+      <div class="dialog__footer"><button class="btn btn--ghost" value="cancel">Close</button></div>
+    </form>
+  </dialog>
+
+  <div class="toast-region" id="toasts" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      // ---- Demo permission sets (the real app gets these from GET /me) ----
+      var P = {
+        super: ['dashboard.view','interview.read','candidate.read','cabin.read','discard.view','job.read','report.view','user.read','audit.view','settings.read','decision.make','checkin.mark'],
+        admin: ['dashboard.view','interview.read','candidate.read','cabin.read','discard.view','job.read','report.view','user.read','settings.read'],
+        scheduler: ['dashboard.view','interview.read','candidate.read','cabin.read','discard.view','job.read','report.view'],
+        panel: ['dashboard.view','interview.read_own','availability.own','feedback.submit'],
+        gatekeeper: ['dashboard.view','checkin.mark'],
+        cabin: ['dashboard.view','cabin.read'],
+        hm: ['dashboard.view','decision.make','candidate.read','report.view']
+      };
+      function applyRole(role) {
+        var have = P[role] || [];
+        document.querySelectorAll('[data-perm]').forEach(function (el) {
+          var need = el.getAttribute('data-perm').split('|');
+          el.classList.toggle('hidden', !need.some(function (k) { return have.indexOf(k) > -1; }));
+        });
+      }
+      var sel = document.getElementById('role-switch');
+      sel.addEventListener('change', function () { applyRole(sel.value); });
+      applyRole(sel.value);
+
+      // ---- Mobile drawer ----
+      var side = document.getElementById('sidebar'), ov = document.getElementById('overlay'), mb = document.getElementById('menu-btn');
+      function drawer(open) { side.classList.toggle('is-open', open); ov.classList.toggle('is-visible', open); mb.setAttribute('aria-expanded', open); if (open) { side.querySelector('a').focus(); } }
+      mb.addEventListener('click', function () { drawer(!side.classList.contains('is-open')); });
+      ov.addEventListener('click', function () { drawer(false); });
+
+      // ---- User menu ----
+      var ub = document.getElementById('user-btn'), um = document.getElementById('user-menu');
+      function menu(open) { um.classList.toggle('is-open', open); ub.setAttribute('aria-expanded', open); }
+      ub.addEventListener('click', function (e) { e.stopPropagation(); menu(!um.classList.contains('is-open')); });
+      document.addEventListener('click', function () { menu(false); });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { menu(false); drawer(false); }
+      });
+
+      // ---- Dialogs ----
+      document.querySelectorAll('[data-open-dialog]').forEach(function (b) {
+        b.addEventListener('click', function () { document.getElementById(b.getAttribute('data-open-dialog')).showModal(); });
+      });
+
+      // ---- Toasts ----
+      function toast(msg) {
+        var t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+        document.getElementById('toasts').appendChild(t); setTimeout(function () { t.remove(); }, 5000);
+      }
+      document.querySelectorAll('[data-toast]').forEach(function (b) {
+        b.addEventListener('click', function () { toast(b.getAttribute('data-toast')); });
+      });
+
+      // ---- Form validation pattern: inline errors, focus first invalid, announce ----
+      document.getElementById('demo-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var n = document.getElementById('name'), f = document.getElementById('fld-name');
+        var bad = !n.value.trim();
+        f.classList.toggle('field--invalid', bad);
+        n.setAttribute('aria-invalid', bad);
+        if (bad) { n.focus(); return; }
+        var btn = document.getElementById('save-btn'); btn.setAttribute('aria-busy', 'true');
+        setTimeout(function () { btn.removeAttribute('aria-busy'); toast('Candidate saved.'); }, 700);
+      });
+
+      // ---- Offline banner ----
+      var ob = document.getElementById('offline-banner');
+      function net() { ob.classList.toggle('is-visible', !navigator.onLine); }
+      window.addEventListener('online', net); window.addEventListener('offline', net); net();
+    })();
+  </script>
+</body>
+</html>

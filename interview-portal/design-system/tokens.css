@@ -1,0 +1,142 @@
+/* ==========================================================================
+   Interview Portal: Design Tokens + Base
+   Source of truth for colour, type, spacing, radius, shadow, motion.
+   Brand: Coditas (violet #9900E6, turquoise #11CAE6, red #FF174F, purple #5B0FFE).
+   Rule: components and pages use ONLY these variables. No hard-coded colours.
+   Contrast notes are measured against white (#fff) unless stated.
+   ========================================================================== */
+
+:root {
+  /* ---- Brand palette (from Coditas web guidelines) ---- */
+  --coditas-violet: #9900e6;      /* 6.0:1 on white. Primary */
+  --coditas-turquoise: #11cae6;   /* 2.0:1 on white. FILLS/ICONS ONLY, never text */
+  --coditas-red: #ff174f;         /* 3.8:1 on white. Large text/UI only */
+  --coditas-purple: #5b0ffe;
+  --coditas-text: #171717;
+  --coditas-grey-1: #736a85;      /* 5.1:1. Secondary text */
+  --coditas-grey-2: #ebe9ef;      /* borders */
+  --coditas-grey-3: #f5f5f5;      /* page background */
+
+  /* ---- Semantic colour roles (use these in components) ---- */
+  --color-primary: var(--coditas-violet);
+  --color-primary-hover: #7f00bd;
+  --color-primary-subtle: #f6e6fd;          /* tint backgrounds, selected rows */
+  --color-white: #ffffff;
+  --color-on-primary: var(--color-white);
+
+  --color-bg: var(--coditas-grey-3);
+  --color-surface: #ffffff;
+  --color-surface-sunken: #faf9fc;
+  --color-border: var(--coditas-grey-2);
+  --color-border-strong: #cfcad9;
+
+  --color-text: var(--coditas-text);
+  --color-text-muted: var(--coditas-grey-1);
+  --color-text-link: var(--coditas-violet);
+
+  --color-sidebar-bg: var(--coditas-text);
+  --color-sidebar-text: rgba(255, 255, 255, 0.72);
+  --color-sidebar-active: var(--coditas-violet);
+
+  /* Status colours: each has fill (backgrounds/icons), subtle bg, and text (>= 4.5:1 on the subtle bg) */
+  --color-success: #22c55e;   --color-success-bg: #f0fdf4;  --color-success-text: #15803d;
+  --color-warning: #f59e0b;   --color-warning-bg: #fffbeb;  --color-warning-text: #92400e;
+  --color-danger:  var(--coditas-red); --color-danger-bg: #fef2f2; --color-danger-text: #c9103f;
+  --color-info:    var(--coditas-turquoise); --color-info-bg: #f0f9ff; --color-info-text: #0b6b7a;
+  --color-neutral: #9a93a8;   --color-neutral-bg: #f1eff4;  --color-neutral-text: #4f475f;
+  --color-accent:  var(--coditas-purple);   --color-accent-bg: #efe9ff; --color-accent-text: #4a0ccc;
+
+  /* Gradients: hero/marketing/empty-state accents only, never behind body text */
+  --gradient-brand: linear-gradient(135deg, #9900e6, #11cae6);
+  --gradient-alt: linear-gradient(135deg, #9900e6, #ff174f);
+
+  /* Chart series order (colour-blind check: always add labels/patterns, never colour alone) */
+  --chart-1: #9900e6; --chart-2: #11cae6; --chart-3: #ff174f; --chart-4: #5b0ffe; --chart-5: #736a85;
+
+  /* ---- Typography ---- */
+  --font-heading: "Urbanist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* App type scale (brand marketing scale is too large for dense app screens) */
+  --text-xs: 0.75rem;     /* 12 caption */
+  --text-sm: 0.875rem;    /* 14 body small, tables */
+  --text-md: 1rem;        /* 16 body */
+  --text-lg: 1.125rem;    /* 18 */
+  --text-xl: 1.25rem;     /* 20 card title */
+  --text-2xl: 1.5rem;     /* 24 section title (brand H4) */
+  --text-3xl: 1.75rem;    /* 28 page title */
+  --text-4xl: 2rem;       /* 32 big numbers */
+  --leading-tight: 1.25;  --leading-normal: 1.5;  --leading-relaxed: 1.6;
+
+  /* ---- Spacing (4px base) ---- */
+  --space-0: 0;  --space-1: 0.25rem; --space-2: 0.5rem;  --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem; --space-16: 4rem;
+
+  /* ---- Shape, elevation ---- */
+  --radius-sm: 6px; --radius-md: 8px; --radius-lg: 12px; --radius-full: 999px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 12px rgba(23, 23, 23, 0.1);
+  --shadow-lg: 0 12px 32px rgba(23, 23, 23, 0.18);
+
+  /* ---- Layout ---- */
+  --sidebar-width: 260px;
+  --sidebar-width-collapsed: 72px;
+  --topbar-height: 64px;
+  --content-max: 1440px;
+  --touch-target: 44px;      /* minimum interactive size on touch devices */
+
+  /* ---- Focus ---- */
+  --focus-ring: 0 0 0 3px #fff, 0 0 0 5px var(--coditas-violet);
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 120ms; --duration: 200ms; --duration-slow: 320ms;
+
+  /* ---- Z-index scale ---- */
+  --z-sidebar: 100; --z-topbar: 110; --z-dropdown: 200; --z-overlay: 300; --z-dialog: 400; --z-toast: 500;
+
+  /* Breakpoints (documented; CSS custom properties cannot be used in media queries):
+     sm 640px, md 768px, lg 1024px (sidebar becomes persistent), xl 1280px */
+}
+
+/* ---- Base ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: 400 var(--text-md)/var(--leading-relaxed) var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { font-family: var(--font-heading); color: var(--color-text); margin: 0; line-height: var(--leading-tight); }
+h1 { font-size: var(--text-3xl); font-weight: 700; }
+h2 { font-size: var(--text-2xl); font-weight: 600; }
+h3 { font-size: var(--text-xl); font-weight: 600; }
+h4 { font-size: var(--text-lg); font-weight: 600; }
+p { margin: 0 0 var(--space-3); }
+a { color: var(--color-text-link); text-underline-offset: 2px; }
+a:hover { color: var(--color-primary-hover); }
+img, svg { max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+table { border-collapse: collapse; width: 100%; }
+:focus { outline: none; }
+:focus-visible { box-shadow: var(--focus-ring); border-radius: var(--radius-sm); }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: var(--space-4); top: -100px; z-index: var(--z-toast);
+  background: var(--color-primary); color: #fff; padding: var(--space-2) var(--space-4); border-radius: var(--radius-md);
+}
+.skip-link:focus { top: var(--space-2); }
+
+@media (max-width: 767px) {
+  h1 { font-size: var(--text-2xl); }
+  h2 { font-size: var(--text-xl); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

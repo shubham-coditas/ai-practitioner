@@ -1,0 +1,6 @@
+# Vetted per design-system/LIBRARIES.md. psycopg is LGPL-3.0: used unmodified as the Django PostgreSQL driver (exception pending sign-off).
+Django>=6.1,<6.2
+djangorestframework>=3.18,<3.19
+psycopg[binary]>=3.3,<3.4
+PyJWT>=2.15,<3
+gunicorn>=27,<28

@@ -1,0 +1,5 @@
+/* App-only layout glue; every value comes from design-system tokens. */
+.auth-page { min-height: 100vh; display: grid; place-items: center; padding: var(--space-4); background: var(--color-bg); }
+.auth-card { width: 100%; max-width: 420px; }
+.auth-card .card__body { display: flex; flex-direction: column; gap: var(--space-4); }
+.main { grid-area: main; padding: var(--space-6); }
