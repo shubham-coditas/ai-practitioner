@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Export Claude Code conversations to Markdown: conversation/<date>_<time>_<title>.md.
 
-Reads ~/.claude/projects/*/*.jsonl. Re-running is safe: files are keyed by session id.
-Usage: export_conversations.py [--out DIR] [--project SUBSTRING] [--since YYYY-MM-DD]
+Reads ~/.claude/projects/*/*.jsonl. By default exports only the CURRENT session
+(CLAUDE_SESSION_ID env var, else the most recently written session of this repo).
+Re-running is safe: files are keyed by session id.
+Usage: export_conversations.py [--session ID] [--all-sessions] [--all] [--out DIR] [--since YYYY-MM-DD]
 """
-import argparse, json, re, sys
+import argparse, json, os, re, sys
 from datetime import datetime
 from pathlib import Path
 
@@ -76,17 +78,43 @@ def local(ts):
     return datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone()
 
 
+def current_session_file(files):
+    """The session being run: env var if set, else the most recently written repo session."""
+    sid = os.environ.get("CLAUDE_SESSION_ID") or os.environ.get("CLAUDE_CODE_SESSION_ID")
+    if sid:
+        return next((f for f in files if f.stem == sid), None)
+    return max(files, key=lambda f: f.stat().st_mtime, default=None)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="conversation")
+    ap.add_argument("--session", help="export this session id only")
+    ap.add_argument("--all-sessions", action="store_true", help="export every session of this repo")
     ap.add_argument("--project", help="only project folders containing this text")
-    ap.add_argument("--all", action="store_true", help="export sessions from every folder, not just this repo")
+    ap.add_argument("--all", action="store_true", help="export sessions from every folder on the machine")
     ap.add_argument("--since", help="only sessions starting on/after YYYY-MM-DD")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+
+    files = sorted(CLAUDE_PROJECTS.glob("*/*.jsonl"))
+    if a.session:
+        files = [f for f in files if f.stem == a.session]
+    elif not a.all and not a.all_sessions:
+        # default: only the current session, found among this repo's sessions
+        repo_files = []
+        for f in files:
+            if a.project and a.project.lower() not in f.parent.name.lower():
+                continue
+            _, _, cwd, msgs = parse(f)
+            if msgs and under_repo(cwd):
+                repo_files.append(f)
+        cur = current_session_file(repo_files)
+        files = [cur] if cur else []
+
     n = skipped = 0
-    for f in sorted(CLAUDE_PROJECTS.glob("*/*.jsonl")):
+    for f in files:
         if a.project and a.project.lower() not in f.parent.name.lower():
             continue
         title, ts, cwd, msgs = parse(f)

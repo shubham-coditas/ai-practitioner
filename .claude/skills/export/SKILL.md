@@ -1,16 +1,16 @@
 ---
 name: export
-description: Use when the user says "export" (or "export conversations", "export chats", "save my sessions"). Exports Claude Code conversations of this monorepo (all its sessions) into the root `conversation/` folder as Markdown files named with date, time and title.
+description: Use when the user says "export" (or "export conversations", "export chats", "save my sessions"). Exports the CURRENT Claude Code conversation (only this session, not all of them) into the root `conversation/` folder as Markdown files named with date, time and title.
 ---
 # Export conversations
 
 Trigger: the user says **export** in any session.
 
 ## Do
-- Scope: only sessions whose working folder is inside this monorepo; add `--all` for every project on the machine.
+- Scope: by default ONLY the current session (the conversation the user is in now). Other sessions are not exported unless asked.
 1. Run from the repo root (the folder that contains `conversation/`):
    `python .claude/skills/export/export_conversations.py`
-   Optional filters: `--project <text>` (project folder name contains text), `--since YYYY-MM-DD`, `--out <dir>`.
+   Options: `--session <id>` (one specific session), `--all-sessions` (every session of this repo), `--all` (every folder on the machine), `--since YYYY-MM-DD`, `--project <text>`, `--out <dir>`.
 2. Report the script's one-line summary (count and output path). Do not print conversation contents.
 
 ## Output
