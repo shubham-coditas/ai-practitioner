@@ -1,6 +1,6 @@
 # 00 Foundation: Spec
 Status: Draft · Phase: P0 · Owner: TBD · Code: FND · Stack: docs/adr/0001-stack.md
-Local runtime (checked 2026-12-17): Python 3.12.2, Node 24.10.0, npm 11.6.1. PostgreSQL: not found on PATH (psql missing); to be confirmed before the plan.
+Local runtime (checked 2026-12-17): Python 3.12.2, Node 24.10.0, npm 11.6.1, PostgreSQL 16 (Windows service postgresql-x64-16, running).
 
 ## 1 Scope
 In: repo layout for backend (Django + DRF) and frontend (React + TS + Vite); one typed config module read from environment; local PostgreSQL connection; local accounts with roles (customer, cook, rider, ops) and hashed passwords; deny-by-default permission check; error envelope; health endpoint; seed command with a small fixed demo dataset; Playwright wiring; lint, typecheck and test commands.
@@ -94,7 +94,7 @@ Mapped to IDs in test-cases.md (to be written in Phase 4): config (AC1, AC2), se
 
 ## Open questions
 - [x] Q-FND-1 Session lifetime: 1 hour of inactivity (answered by user 2026-12-17; see R12).
-- [ ] Q-FND-2 PostgreSQL: installed locally? psql is not on PATH. Confirm the install location or the version to use. Asked to: user.
+- [x] Q-FND-2 PostgreSQL 16 is installed and running locally (answered by check 2026-12-17).
 
 ## Change log
 | Date | Change | Reason | Requested by | Approved by |
