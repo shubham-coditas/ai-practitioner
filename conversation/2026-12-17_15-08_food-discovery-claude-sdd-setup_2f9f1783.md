@@ -3,7 +3,7 @@
 - Date: 2026-12-17 15:08 India Standard Time
 - Session: 2f9f1783-06a7-418a-8ef8-bbf58a8eceda
 - Folder: c:\Users\Coditas-Admin\Desktop\Projects\AI-Practioner
-- Messages: 101
+- Messages: 117
 
 ---
 
@@ -923,3 +923,158 @@ I exported this chat to `conversation/2026-12-17_15-08_food-discovery-claude-sdd
 - **Not pushed:** `conversation/` is untracked. The skill's own notes say the folder is tracked in git, so please skim the exported chats for secrets before pushing. That folder also holds transcripts from your other projects, including a production-issue one.
 
 Do you want me to ignore `conversation/` in git, or commit only this chat's file?
+
+## User (15:40)
+
+Also update skills against problem statement if you have doubt ask questiosn.
+
+Also ask me tech to use.
+
+## Claude (15:40)
+
+I'll update the skills so Claude asks when it has doubts, and always asks you for the tech choices.
+
+## Claude (15:40)
+
+> _tool:_ `Bash` {"command": "cd \"c:/Users/Coditas-Admin/Desktop/Projects/AI-Practioner\"\npython - <<'EOF'\nimport re\np='.claude/skills/sdd-intake/SKILL.md'\ns=open(p,encoding='utf-8').read()\nadd='''## 2b. Ask, ne
+
+## Claude (15:41)
+
+The two constitution headings failed to update because of a delimiter bug in my `sed` command. I'll fix those with a different delimiter.
+
+## Claude (15:41)
+
+> _tool:_ `Bash` {"command": "cd \"c:/Users/Coditas-Admin/Desktop/Projects/AI-Practioner\"\nsed -i 's|^## 1\\. Stack (PROPOSED, confirm before module 00)|## 1. Stack (NOT CONFIRMED: Claude must ask the user; the lines
+
+## Claude (15:41)
+
+I updated the skills so Claude asks when it has doubts and always asks you for technology choices. This is not tested in a live session, and nothing is committed or pushed.
+
+**Asking when in doubt**
+- **`sdd-intake`:** has a new mandatory rule, "Ask, never assume".
+  - If anything material is unclear, Claude asks before producing any file.
+  - It uses the question tool, with at most 4 questions per round and 2–4 options each, and puts its recommendation first with the reason.
+  - It must ask about the goal, the audience, the scope boundary, the project folder, success criteria, deadlines and constraints, existing systems, data sources and their terms, and the tech.
+  - It must not ask what it can read from the repo or from earlier answers. Each answer is logged in `REQUIREMENTS.md`, so nothing is asked twice.
+- **`sdd-workflow`:** has the same "doubt means ask" rule.
+- **Root `CLAUDE.md`:** states the rule so it applies in every session.
+
+**Asking about technology**
+- **`sdd-requirements`:** has a new step, "Technology selection". It runs once goals and scope are clear and before any plan. Claude asks about the following, using what's below as the topics:
+  - backend and API style
+  - frontend and mobile needs
+  - database and storage
+  - auth and third-party services
+  - hosting and CI/CD
+  - test tools
+  - constraints such as team skills, client-mandated tech, compliance and budget
+- **After you confirm:** Claude recommends one option with reasons and risks, and you confirm it. It then records the stack as CONFIRMED in the project constitution. It also adds an ADR (architecture decision record) per major choice and vets libraries.
+- **No scaffolding before confirmation:** it won't scaffold `backend/` or `frontend/`, or install anything, until the stack is confirmed. If you say "you decide", it still proposes and gets an explicit yes.
+- **`sdd-plan`:** stops if the stack isn't confirmed. Any extra choice such as a queue, cache or map provider is also asked.
+- **Stack lines:** the one in `food-discovery/CONSTITUTION.md` is now marked "NOT CONFIRMED… only a suggestion". The one in the project template has the same label.
+
+**Open choice:** `food-discovery` still contains my suggested stack text (Django/DRF with PostgreSQL, and React with TypeScript and Vite). Claude now treats it as unconfirmed. Do you want me to clear that text so the first run starts with nothing assumed?
+
+Do you want me to commit and push this to `master`?
+
+## User (15:41)
+
+Also we are going to make a proper step by step commits when I gave you probme stetement?
+
+that module done, plan done, etc?
+
+## Claude (15:41)
+
+Yes, and I'll make it explicit. Right now the skills say "commit per task" but don't define a commit at each phase. I'm adding commit checkpoints now.
+
+## Claude (15:41)
+
+> _tool:_ `Bash` {"command": "cd \"c:/Users/Coditas-Admin/Desktop/Projects/AI-Practioner\"\ncat >> .claude/skills/sdd-git/SKILL.md <<'EOF'\n\n## Commit checkpoints (one commit per phase, in order)\nCommit right after
+
+## Claude (15:41)
+
+Yes, I've now defined a commit at every phase. I haven't tested any of it in a live session, and these edits aren't committed yet.
+
+**Commit checkpoints.** Each commit is made right after you approve that gate, and never mixes phases:
+
+| # | Checkpoint | Example message |
+|---|---|---|
+| 1 | Project scaffolded | `chore(food-discovery): scaffold project from template` |
+| 2 | Requirements approved | `docs(food-discovery): approve requirements v1` |
+| 3 | Stack confirmed, with an ADR (architecture decision record) | `docs(food-discovery): confirm stack [ADR-0001]` |
+| 4 | Roadmap and module folders | `docs(food-discovery): add roadmap and scaffold modules` |
+| 5 | Spec and design approved | `docs(food-discovery/search): approve spec and design` |
+| 6 | Plan, test cases and tasks approved | `docs(food-discovery/search): add plan, test cases and tasks` |
+| 7 | Failing tests written | `test(food-discovery/search): add failing tests [SRC-012]` |
+| 8 | Each task green | `feat(food-discovery/search): vegan filter [T-SRC-03, SRC-012]` |
+| 9 | Module closed | `docs(food-discovery/search): close module, tick tasks, update roadmap` |
+| 10 | Spec change after approval | `docs(food-discovery/search): spec change CR-1 <summary>` |
+
+**Rules**
+- Code commits only after lint, types, secret scan and that task's tests pass.
+- `ROADMAP.md` status is updated in the same commit.
+- Claude stays on the current branch unless you ask for another.
+- Claude pushes the current branch after each commit, never forced.
+- At the end of each module it shows you the commit list.
+
+I added the table to `sdd-git`, linked it from `sdd-workflow`, and added a short section to `CONTRIBUTING.md` and the root `CLAUDE.md`.
+
+**One thing for you to decide:** I made it push after every checkpoint. On `master`, that means work lands on the remote without a PR. If you'd rather work on a feature branch per module and push only when a module closes, say so and I'll change the rule.
+
+Do you want me to commit and push this setup update?
+
+## User (15:43)
+
+Also security that use only local db and local setup, do not hamper or use any login, or azure which I have nothing.
+
+This is just a monorepo and which is going to have prokects at local.
+
+do not messup anythings else apart from this.
+
+## Claude (15:43)
+
+I'll add a local-only rule and keep every other change small. The rule goes in the root rules, the skills that could drift into cloud use, and a short deny-list for cloud CLIs.
+
+## Claude (15:43)
+
+> _tool:_ `Bash` {"command": "cd \"c:/Users/Coditas-Admin/Desktop/Projects/AI-Practioner\"\npython - <<'EOF'\ndef edit(p, old, new, count=1):\n    s=open(p,encoding='utf-8').read()\n    assert old in s, (p, old[:40])\
+
+## Claude (15:43)
+
+I added a local-only rule and made the smallest set of edits to carry it. I haven't tested it in a live session, and nothing is committed or pushed.
+
+**What the rule says** (new section 0 in the root [CONSTITUTION.md](CONSTITUTION.md), which every project inherits):
+- Only a local database and a local setup.
+- No Azure, AWS, GCP, Vercel, Heroku, Netlify, managed databases or hosted auth.
+- No logins, signups, subscriptions or paid services.
+- Auth inside a project is built locally, or skipped if the spec says so. No SSO or OAuth providers.
+- Third-party APIs are avoided. If one is truly needed, only free, key-less sources or local fixtures are allowed. Anything needing an account or key needs your explicit approval first.
+- Claude asks before any external network call and before installing system-level software.
+- Staging, production and public deploys are out of scope until you ask for them.
+
+**Where it's enforced**
+- **Root `CLAUDE.md`:** has a short "Local-only" section above "Ask, do not assume".
+- **`sdd-requirements`:**
+  - The tech-selection step no longer offers cloud or hosting options.
+  - Auth and third-party questions are restricted to local-only choices.
+- **`sdd-deploy`:** now says release means a tagged, locally runnable version. Its staging/production parts are kept only as templates for later.
+- **`sdd-library-vetting`:** rejects any library that needs an account, key, login or vendor telemetry.
+- **`sdd-demo-uat`:** demos run locally.
+- **Permissions:** I added `az`, `azd`, `aws`, `gcloud`, `heroku`, `vercel`, `netlify`, `terraform`, `kubectl` and `docker login` to the deny list in `settings.json`. Your push rules are unchanged.
+
+**What I did not touch:**
+- **Local `git push` to GitHub:** your repo's own remote isn't covered by this rule.
+- **MCP connectors:** I didn't change the connectors (Atlassian, Google, Slack and others) in your global setup.
+- **Unrelated edits:** the other 16 modified files in this commit are earlier setup updates and the new rule text. I didn't edit any other file.
+
+**Still pending and untracked:** the earlier checkpoint and ask-don't-assume updates are also uncommitted. `conversation/` and the `export` skill are still untracked, and I'm leaving them out.
+
+Do you want me to commit and push all of this to `master`?
+
+## User (15:43)
+
+export conversation
+
+## Claude (15:43)
+
+> _tool:_ `Bash` {"command": "cd \"c:/Users/Coditas-Admin/Desktop/Projects/AI-Practioner\" && python .claude/skills/export/export_conversations.py --since 2026-12-17 && ls -t conversation | head -3"}
