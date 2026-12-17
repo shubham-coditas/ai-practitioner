@@ -15,7 +15,7 @@ Examples:
 Red tests may be their own commit; code + tests + spec/tasks updates together in the green commit.
 
 ## Pull requests
-One project, one module per PR; aim for under ~400 changed lines. Title = the commit style. Use the PR template: project, module, task IDs, test IDs, spec changes, test output, screenshots/trace for UI. The owner merges (squash); Claude never merges or pushes without being asked.
+One project, one module per PR; aim for under ~400 changed lines. Title = the commit style. Use the PR template: project, module, task IDs, test IDs, spec changes, test output, screenshots/trace for UI. The owner merges (squash); Claude pushes the current branch only when asked to ship, and never merges or force-pushes.
 
 ## Tags and releases
 `<project>-vX.Y.Z`; release notes from `_templates/docs/release-notes-template.md`.

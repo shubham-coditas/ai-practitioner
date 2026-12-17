@@ -10,7 +10,7 @@ Flow: requirements > spec > test cases > tasks > tests (red) > code (green) > ve
 - No code before the spec, test cases and tasks are approved by the user.
 - Tests first; bug fixes start with a failing test; spec wins over code.
 - Spec silent: ask and log an open question. Do not invent.
-- Never push, install a dependency, or delete files without asking. Never hard-code values or secrets.
+- Git: add, commit and push to the current branch are allowed when the user asks to ship; never force-push, never merge, never rewrite history. Never install a dependency or delete files without asking. Never hard-code values or secrets.
 
 ## Where things live
 - `.claude/` shared tooling: skills `sdd-*`, commands `/start /gather /spec /testcases /red /green /verify /ship /design`, sub-agents, permissions. Generic, no project specifics.

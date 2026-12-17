@@ -16,5 +16,5 @@ Evidence before claims. Show real command output.
 
 ## Ship (ask before each outward action)
 6. Create a branch (never commit to main directly), commit per task with IDs in the message.
-7. **Ask the user before `git push`.** Then push and open a PR using `.github/pull_request_template.md`: module, task IDs, test IDs, spec changes, test output, screenshots/trace for UI.
+7. Push the current branch (allowed; never force). Then push and open a PR using `.github/pull_request_template.md`: module, task IDs, test IDs, spec changes, test output, screenshots/trace for UI.
 8. Watch CI; fix real failures. Never merge; the user merges.

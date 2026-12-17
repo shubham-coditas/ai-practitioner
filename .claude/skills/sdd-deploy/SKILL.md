@@ -12,4 +12,4 @@ Paths relative to the project folder; stack and hosting from CONSTITUTION. Ask t
 5. **Observability**: structured logs, error tracking, health/readiness, key metrics and alerts; log no secrets or precise personal data.
 ## Per release
 Checklist: all checks green on the release commit; migrations reviewed (backward compatible, applied before code); feature flags set; rollback plan written (previous artifact + migration reversal or forward fix); release notes drafted (`docs/releases/vX.Y.md`); deploy to staging, run Playwright smoke, then production; watch logs/alerts 30 min; tag the release.
-Never deploy, push tags or touch production without explicit user approval for that action.
+Never deploy, push tags or touch production without explicit user approval for that action (a normal branch push is allowed).
