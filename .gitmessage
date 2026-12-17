@@ -1,0 +1,7 @@
+# <type>(<project>/<module>): <imperative summary, max 72 chars>   [T-XXX-nn, XXX-nnn]
+#
+# Why (not what): 
+#
+# Types: feat fix test docs refactor chore ci perf revert
+# Rules: one logical change per commit; spec/test-cases/tasks updated in the same commit as code;
+#        reference task IDs and test IDs; breaking change: add "BREAKING CHANGE: ..." in the body.

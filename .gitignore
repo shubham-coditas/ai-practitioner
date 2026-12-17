@@ -3,3 +3,16 @@ node_modules/
 .venv/
 __pycache__/
 dist/
+.claude/settings.local.json
+.env.*
+!.env.example
+*.pyc
+.pytest_cache/
+.ruff_cache/
+playwright-report/
+test-results/
+coverage/
+.DS_Store
+
+# exported Claude conversations (private)
+conversation/
