@@ -7,6 +7,6 @@ Shared rules and the `sdd-*` skills/commands come from the monorepo root (`../CL
 3. Use the matching `sdd-*` skill for the phase.
 
 ## Project specifics
-- Stack: CONSTITUTION section 3 (status: proposed, not yet confirmed).
+- Stack: CONSTITUTION section 1 is NOT confirmed; ask the user (sdd-requirements step 8) before planning or scaffolding.
 - Code: `backend/`, `frontend/`, `e2e/` inside this folder.
 - Third-party data (maps, places, menus): record licence, rate limit and fallback in each module plan.

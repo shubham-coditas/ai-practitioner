@@ -1,7 +1,7 @@
 # Food Discovery Constitution (project-specific)
 Common rules and code standards: [../CODE-STANDARDS.md](../CODE-STANDARDS.md), [../CONSTITUTION.md](../CONSTITUTION.md) and [../SPEC-CONVENTIONS.md](../SPEC-CONVENTIONS.md) apply in full. This file holds only what is specific to this project.
 
-## 1. Stack (PROPOSED, confirm before module 00)
+## 1. Stack (NOT CONFIRMED: Claude must ask the user; the lines below are only a suggestion)
 - Backend: Python >= 3.12, Django + DRF, PostgreSQL. Lint: ruff. Tests: pytest + pytest-django. Code: `backend/apps/<module>/`, tests beside the app.
 - Frontend: React + TypeScript + Vite, TanStack Query, react-hook-form + zod, react-router. Lint: eslint + prettier. Tests: Vitest + Testing Library. Code: `frontend/src/features/<module>/`.
 - E2E: Playwright in `e2e/<nn-module>/` (vet first).

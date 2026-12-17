@@ -19,3 +19,6 @@ One project, one module per PR; aim for under ~400 changed lines. Title = the co
 
 ## Tags and releases
 `<project>-vX.Y.Z`; release notes from `_templates/docs/release-notes-template.md`.
+
+## Commit checkpoints
+One commit per phase, right after the user approves it: scaffold, requirements, stack, roadmap/modules, spec+design, plan+tests+tasks, red tests, each green task, module close, spec changes. Full table and messages: `.claude/skills/sdd-git/SKILL.md`. Each commit keeps `ROADMAP.md` current.

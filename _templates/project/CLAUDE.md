@@ -7,5 +7,5 @@ Shared rules and the `sdd-*` skills/commands come from the monorepo root (`../CL
 3. Use the matching `sdd-*` skill for the phase.
 
 ## Project specifics
-- Stack: see CONSTITUTION section 3 (status: proposed | confirmed).
+- Stack: see CONSTITUTION section 1; ask the user before assuming.
 - Code: `backend/`, `frontend/`, `e2e/` inside this folder.

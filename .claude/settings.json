@@ -31,7 +31,17 @@
       "Bash(rm -rf:*)",
       "Read(.env)",
       "Read(.env.*)",
-      "Read(**/.env)"
+      "Read(**/.env)",
+      "Bash(az:*)",
+      "Bash(azd:*)",
+      "Bash(aws:*)",
+      "Bash(gcloud:*)",
+      "Bash(docker login:*)",
+      "Bash(heroku:*)",
+      "Bash(vercel:*)",
+      "Bash(netlify:*)",
+      "Bash(terraform:*)",
+      "Bash(kubectl:*)"
     ]
   },
   "hooks": {

@@ -3,6 +3,7 @@ name: sdd-deploy
 description: Use to set up or run CI/CD, environments, config and secrets, database migrations, release, and rollback for a project. Triggers - "deploy", "CI", "pipeline", "staging", "production", "release", "rollback", "environment", "docker".
 ---
 # CI/CD and release
+**Local-only default (CONSTITUTION section 0):** environments are `local` and `test` on this machine. Do not create cloud resources, hosted environments, logins or cloud deploys. Treat the staging/production, cloud and hosting parts below as templates for if the owner later asks; until then "release" means a tagged, locally runnable version with release notes.
 Paths relative to the project folder; stack and hosting from CONSTITUTION. Ask the user before creating cloud resources or deploying anywhere.
 ## Set up once
 1. **Environments**: local, CI, staging (prod-like, seeded demo data), production. Document each in `docs/environments.md` (URL, owner, how to deploy, config source).

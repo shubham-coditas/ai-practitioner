@@ -22,6 +22,11 @@ Act as a forward deployed engineer. Do this before anything else, every time.
 ## 2. Locate the project
 Folder named or implied by the request. Read `<project>/CLAUDE.md`, `CONSTITUTION.md`, `REQUIREMENTS.md`, the module's spec/tasks. If ambiguous, ask one short question.
 
+## 2b. Ask, never assume (mandatory)
+If anything material is unclear, ask before producing artifacts. Use the AskUserQuestion tool when available: max 4 questions per round, 2-4 options each, put your recommendation first and say why in the option text; plain chat questions otherwise.
+Always ask (never assume) when you do not know: the goal and who it is for; the scope boundary; which project folder; success criteria; deadlines or hard constraints; existing systems to integrate with; data sources and their terms; and **the technology choices** (see `sdd-requirements` step 8). A stack written in a template or an earlier file is only a suggestion until the user confirms it in this conversation.
+Do not ask what you can read from the repo or earlier answers. Do not ask more than one round of questions before showing a first artifact, unless the answers block it. Record each answer in `REQUIREMENTS.md` (decision log) so it is not asked twice.
+
 ## 3. State where we are (3 lines max)
 Current phase (requirements, spec, tests, tasks, red, green, verify, ship), what exists, what is missing, and the next gate.
 

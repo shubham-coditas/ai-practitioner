@@ -1,6 +1,15 @@
 # Monorepo Constitution (common to every project)
 Non-negotiable engineering rules. Each project's own `CONSTITUTION.md` adds its stack, commands, folder layout and UI rules, and may only tighten these rules, not relax them. Specs say *what*; this says *how we always build*. Spec wins over code until the spec is changed.
 
+## 0. Local-only rule (applies to every project)
+This monorepo holds projects that run on the owner's machine only.
+- Use only a **local database** (e.g. local PostgreSQL/SQLite) and a **local setup** (local runtime, local dev servers, optionally local containers if already installed).
+- **No cloud or hosted accounts**: no Azure, AWS, GCP, Vercel, Heroku, Netlify, managed databases, hosted auth/identity providers, or any service that needs a login, signup, subscription or billing. No cloud CLIs, no cloud deploys, no cloud resource creation.
+- Authentication inside a project is built locally (e.g. simple local accounts or none, as the spec says); never wire real SSO, OAuth providers or third-party identity.
+- Third-party data or APIs: prefer none; otherwise only free, key-less, public sources, or local fixtures and fakes. Anything needing a key, account or payment is not used without the owner's explicit approval.
+- Ask before any network call to an external service, and before installing system-level software.
+- Staging/production environments, hosting and public deploys are out of scope unless the owner later asks for them explicitly.
+
 ## 1. Spec-driven rule
 1. No behaviour change without a spec change, in the same PR as the code.
 2. Every PR links a project, module and task/test IDs.

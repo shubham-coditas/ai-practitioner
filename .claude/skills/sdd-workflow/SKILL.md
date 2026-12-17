@@ -14,9 +14,10 @@ Works inside ONE project folder (e.g. `food-discovery/`): all paths below are re
 6. **Red**: use `sdd-tdd` and `sdd-playwright` to write failing tests; confirm each fails for the right reason.
 7. **Green**: implement one task at a time; refactor with tests green. UI work follows `sdd-design-system`.
 8. **Verify and ship**: use `sdd-verify-ship` (full test run, AC-to-test mapping, manual check, review, commit, push, PR).
-9. **Close**: tick tasks, set test statuses, confirm spec matches code.
+9. **Close**: commit at every checkpoint per `sdd-git` (spec, plan+tests+tasks, red, each green task, close); tick tasks, set test statuses, confirm spec matches code.
 
 ## Rules
+- Doubt means ask: unclear scope, behaviour, data or tech gets a question (AskUserQuestion, recommendation first), never a silent assumption. Technology is always chosen by the user (see `sdd-requirements` step 8).
 - Spec and code disagree: spec wins; change the spec first.
 - Spec silent: ask and log an open question.
 - Behaviour change later: spec change first, same PR.

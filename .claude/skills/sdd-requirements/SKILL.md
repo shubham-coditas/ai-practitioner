@@ -23,3 +23,16 @@ Goal: turn a vague need into written, reviewable requirements. No code, no desig
 2. Create `ROADMAP.md` (from `_templates/project/ROADMAP.md`) listing every module with phase and dependencies.
 3. For each module create `modules/<nn>-<name>/` by copying `_templates/module/` (spec, design, plan, test-cases, tasks), set `Status: Draft`, fill only the header and a 3-line scope. Do not write full specs yet.
 4. Then take modules one at a time, in roadmap order, through `sdd-workflow` (spec + design > Gate A > plan + test cases + tasks > Gate B). Never spec all modules in one pass.
+
+## 8. Technology selection (ask the user; never assume)
+Run this after goals and scope are clear and before the first plan or any scaffold. Ask in one or two rounds (AskUserQuestion, recommendation first, with the trade-off in each option). Cover:
+- Backend language and framework; API style (REST, GraphQL); background jobs
+- Frontend framework, rendering (SPA, SSR), styling and component approach, mobile needs (responsive web, PWA, native)
+- Database and search; caching; file/media storage
+- Auth and user management: local only (simple local accounts or none); no managed identity providers or SSO
+- Third-party services: default to none; only free, key-less sources or local fixtures. Anything needing an account, key or payment needs explicit approval first.
+- Run setup: local only (local runtime and local database); ask whether local containers are available. Do not offer cloud, hosting or hosted-DB options.
+- Testing tools (unit, integration, Playwright), lint/format/type tooling
+- Constraints: team skills, client-mandated tech, existing systems, compliance, budget
+Then: give a short recommendation with reasons and risks, get confirmation, and record it in the project `CONSTITUTION.md` section 1 (Stack: CONFIRMED, date), the commands table, an ADR (`_templates/docs/adr-template.md`) for each major choice, and `design-system/LIBRARIES.md` (via `sdd-library-vetting`). Do not create `backend/` or `frontend/` skeletons or install anything until the stack is CONFIRMED. If the user says "you decide", propose, explain, and still get an explicit yes.
+Any later tech change goes through `sdd-spec-change` plus a new ADR.

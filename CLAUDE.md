@@ -5,12 +5,18 @@ Several independent projects live here (e.g. `food-discovery/`, `interview-porta
 ## Operating loop: any problem statement
 When the user gives a problem, idea, bug or request, do NOT start coding or answer ad hoc. Run the `sdd-intake` skill: classify it, locate the project (or scaffold one from `_templates/project/`), state the current phase, do only the next step, and stop at the approval gate. Slash commands (`/start`, `/gather`, `/spec` ...) are shortcuts, not requirements.
 
+## Local-only
+Everything runs locally: local database, local setup, no cloud accounts, no logins, no Azure/AWS/GCP or hosted services, no paid or key-requiring APIs without explicit approval. See `CONSTITUTION.md` section 0.
+
+## Ask, do not assume
+If the problem statement leaves anything material unclear, ask (AskUserQuestion, recommendation first, max 4 questions per round). **Technology choices are always asked and confirmed by the user**, even when a project file suggests a stack. See `sdd-intake` 2b and `sdd-requirements` step 8.
+
 ## Shared way of working (spec-driven + test-driven)
 Flow: requirements > spec > test cases > tasks > tests (red) > code (green) > verify (unit, integration, Playwright) > review > PR.
 - No code before the spec, test cases and tasks are approved by the user.
 - Tests first; bug fixes start with a failing test; spec wins over code.
 - Spec silent: ask and log an open question. Do not invent.
-- Git: add, commit and push to the current branch are allowed when the user asks to ship; never force-push, never merge, never rewrite history. Never install a dependency or delete files without asking. Never hard-code values or secrets.
+- Git: commit at every phase checkpoint (see sdd-git) and push the current branch; add, commit and push are allowed; never force-push, never merge, never rewrite history. Never install a dependency or delete files without asking. Never hard-code values or secrets.
 
 ## Where things live
 - `.claude/` shared tooling: skills `sdd-*`, commands `/start /gather /spec /testcases /red /green /verify /ship /design`, sub-agents, permissions. Generic, no project specifics.
